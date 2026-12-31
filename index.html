@@ -80,6 +80,37 @@
     <p>Here's to teamwork, growth & great memories.</p>
     <span>HAPPY NEW YEAR 2027 · MADE WITH GOOD WISHES</span>
   </footer>
+
+  <!-- Floating New Year helper -->
+  <div class="ai-assistant" id="aiAssistant">
+    <section class="ai-panel" id="aiPanel" aria-label="New Year assistant chat" hidden>
+      <header class="ai-header">
+        <div class="ai-avatar">✦</div>
+        <div class="ai-heading">
+          <strong>New Year Assistant</strong>
+          <span><i></i> Ready to help</span>
+        </div>
+        <button class="ai-close" id="aiClose" aria-label="Close assistant" type="button">×</button>
+      </header>
+      <div class="ai-messages" id="aiMessages" aria-live="polite">
+        <div class="ai-message assistant-message">Hi! 👋 I'm your New Year celebration assistant. Ask me about the wishes, countdown, or celebration!</div>
+      </div>
+      <div class="ai-suggestions" id="aiSuggestions">
+        <button type="button" data-question="Show me the New Year wishes">New Year wishes</button>
+        <button type="button" data-question="How does the countdown work?">Countdown</button>
+        <button type="button" data-question="How can I celebrate?">Let's celebrate</button>
+      </div>
+      <form class="ai-input-row" id="aiForm">
+        <input id="aiInput" type="text" placeholder="Ask me something..." autocomplete="off" aria-label="Type your message">
+        <button type="submit" aria-label="Send message">➤</button>
+      </form>
+      <p class="ai-disclaimer">Celebration helper · Demo responses, no external AI connection</p>
+    </section>
+    <button class="ai-launcher" id="aiLauncher" type="button" aria-label="Open New Year assistant" aria-expanded="false">
+      <span class="launcher-spark">✦</span><span class="launcher-label">Ask AI</span>
+    </button>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>

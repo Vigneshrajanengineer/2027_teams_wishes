@@ -65,3 +65,81 @@ document.getElementById("wishBtn").addEventListener("click", () => {
   document.getElementById("wishMessage").textContent = "Sending you a year full of joy, growth and wonderful surprises! ✨";
   celebrate();
 });
+
+
+// Floating celebration assistant. These are local scripted replies (not a live AI model).
+const aiPanel = document.getElementById("aiPanel");
+const aiLauncher = document.getElementById("aiLauncher");
+const aiClose = document.getElementById("aiClose");
+const aiForm = document.getElementById("aiForm");
+const aiInput = document.getElementById("aiInput");
+const aiMessages = document.getElementById("aiMessages");
+
+function openAssistant() {
+  aiPanel.hidden = false;
+  aiLauncher.setAttribute("aria-expanded", "true");
+  aiInput.focus();
+}
+function closeAssistant() {
+  aiPanel.hidden = true;
+  aiLauncher.setAttribute("aria-expanded", "false");
+  aiLauncher.focus();
+}
+aiLauncher.addEventListener("click", () => aiPanel.hidden ? openAssistant() : closeAssistant());
+aiClose.addEventListener("click", closeAssistant);
+
+function addChatMessage(text, who) {
+  const bubble = document.createElement("div");
+  bubble.className = "ai-message " + (who === "user" ? "user-message" : "assistant-message");
+  bubble.textContent = text;
+  aiMessages.appendChild(bubble);
+  aiMessages.scrollTop = aiMessages.scrollHeight;
+}
+
+function getAssistantReply(message) {
+  const q = message.toLowerCase();
+  if (/hello|hi\\b|hey|vanakkam/.test(q)) {
+    return "Hello! 😊 Wishing you a wonderful New Year filled with happiness, good health, and success.";
+  }
+  if (/wish|greeting|message/.test(q)) {
+    return "Vignesh's wishes: May 2027 bring you and your family good health, happiness, new opportunities, and success. Thank you for being a wonderful colleague!";
+  }
+  if (/count|timer|time|when/.test(q)) {
+    const target = new Date("2027-01-01T00:00:00");
+    const remaining = Math.max(0, target - Date.now());
+    if (remaining === 0) return "The New Year celebration has begun! 🎉 Happy 2027!";
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const mins = Math.floor((remaining % 3600000) / 60000);
+    return `The countdown is running! ${days} days, ${hours} hours and ${mins} minutes remain (based on your device's local time).`;
+  }
+  if (/celebrat|confetti|firework|party/.test(q)) {
+    if (typeof celebrate === "function") celebrate();
+    return "Let's celebrate! 🎊 Tap the Celebrate button too, and share the good vibes with your colleagues!";
+  }
+  if (/team|colleague|friend/.test(q)) {
+    return "A great team is built on support, respect, and shared success. Thank you to every colleague for being part of the journey!";
+  }
+  if (/thank/.test(q)) {
+    return "You're very welcome! Here's to a positive year and many shared achievements. ✨";
+  }
+  if (/name|who are you|assistant/.test(q)) {
+    return "I'm the New Year celebration helper on Vignesh's wishes website. I can help with the greeting, countdown, and celebration!";
+  }
+  return "Thanks for your message! I can help with New Year wishes, the countdown, team greetings, or starting a celebration. Try one of the suggestion buttons below. 😊";
+}
+
+function sendAssistantMessage(message) {
+  const clean = message.trim();
+  if (!clean) return;
+  addChatMessage(clean, "user");
+  aiInput.value = "";
+  window.setTimeout(() => addChatMessage(getAssistantReply(clean), "assistant"), 250);
+}
+aiForm.addEventListener("submit", event => {
+  event.preventDefault();
+  sendAssistantMessage(aiInput.value);
+});
+document.querySelectorAll(".ai-suggestions button").forEach(button => {
+  button.addEventListener("click", () => sendAssistantMessage(button.dataset.question || button.textContent));
+});
