@@ -1,0 +1,68 @@
+* { box-sizing: border-box; }
+:root { --navy:#10102b; --cream:#fff8ed; --gold:#f5c66a; --muted:#b8b5ce; --pink:#ff9dba; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--navy); color:var(--cream); font-family:"DM Sans",sans-serif; overflow-x:hidden; }
+#confetti { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:10; }
+.glow { position:absolute; border-radius:50%; filter:blur(90px); opacity:.18; pointer-events:none; }
+.glow-one { width:360px;height:360px;background:#a34aff;top:100px;left:-170px; }
+.glow-two { width:420px;height:420px;background:#ff9e83;top:600px;right:-230px; }
+.topbar { height:78px; max-width:1180px; margin:auto; padding:0 28px; display:flex; align-items:center; justify-content:space-between; position:relative; z-index:2; }
+.brand { color:white; text-decoration:none; font-size:12px; letter-spacing:2px; font-weight:700; }
+.brand-mark { color:var(--gold); font-size:20px; vertical-align:middle; margin-right:8px; }
+.brand-light { color:#9d9ab7; font-weight:400; }
+.sound-button { background:transparent; color:var(--gold); border:1px solid #655b70; border-radius:30px; padding:10px 18px; font:600 12px "DM Sans"; letter-spacing:.5px; cursor:pointer; transition:.2s; }
+.sound-button:hover { background:var(--gold);color:var(--navy); }
+.hero { min-height:650px; padding:78px 20px 55px; text-align:center; position:relative; display:flex; flex-direction:column; align-items:center; }
+.eyebrow { color:var(--gold); font-size:10px; letter-spacing:3px; font-weight:700; }
+.hero .eyebrow { display:flex; align-items:center; gap:13px; }
+.hero .eyebrow span { width:25px;height:1px;background:#8c754d; }
+.year-wrap { position:relative; margin-top:20px; }
+.year-shadow { position:absolute; font-family:"Playfair Display",serif; font-size:clamp(130px,27vw,310px); font-weight:800; letter-spacing:-18px; color:rgba(255,255,255,.035); top:-40px;left:50%;transform:translateX(-50%);white-space:nowrap; }
+h1 { position:relative; z-index:1; font:800 clamp(65px,10vw,112px)/.88 "Playfair Display",serif; letter-spacing:-4px; margin:0; }
+h1 em, h2 em { color:var(--gold); font-style:normal; }
+.year-badge { position:absolute; right:-95px; bottom:3px; transform:rotate(9deg); border:1px solid #9a7b50; color:var(--gold); padding:9px 13px; font-size:17px; letter-spacing:5px; border-radius:50%; }
+.year-badge span { color:var(--pink); }
+.hero-copy { color:var(--muted); font-size:15px; line-height:1.8; margin:35px 0 0; }
+.hero-copy strong { color:white; font-weight:600; }
+.scroll-link { color:#aaa6bd; text-decoration:none; font-size:9px; letter-spacing:2px; margin-top:65px; }
+.scroll-link span { color:var(--gold); margin-left:8px; font-size:16px; }
+.wish-section { padding:100px 24px 115px; background:#171633; position:relative; }
+.section-heading { text-align:center; }
+.section-heading .eyebrow { margin-bottom:15px; }
+h2 { font:700 clamp(38px,6vw,60px)/1.1 "Playfair Display",serif; margin:0; letter-spacing:-1.5px; }
+.section-intro { color:var(--muted); font-size:14px; margin-top:15px; }
+.wish-grid { max-width:1000px; margin:55px auto 0; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.wish-card { border:1px solid #393650; border-radius:13px; padding:30px 25px 32px; background:rgba(255,255,255,.025); min-height:210px; transition:transform .25s,border-color .25s; }
+.wish-card:hover { transform:translateY(-6px);border-color:#b38b55; }
+.wish-card.featured { background:linear-gradient(145deg,rgba(245,198,106,.13),rgba(255,157,186,.06)); border-color:#826b50; }
+.card-icon { color:var(--gold); font-size:28px; }
+.wish-card h3 { font:600 19px "Playfair Display",serif; margin:20px 0 10px; }
+.wish-card p { color:var(--muted); font-size:13px; line-height:1.75; margin:0; }
+.personal-note { max-width:820px; margin:65px auto 0; display:flex; gap:25px; padding:30px 35px; border-top:1px solid #45405a; border-bottom:1px solid #45405a; }
+.note-star { color:var(--gold);font-size:36px; }
+.note-label { color:var(--gold);font-size:9px;letter-spacing:2px;font-weight:700;margin:3px 0 12px; }
+.note-text { color:#e3dfed;font:16px/1.8 "Playfair Display",serif;margin:0; }
+.signature { color:var(--muted);font-size:12px;margin:17px 0 0; }
+.signature strong { color:var(--gold);font-weight:600; }
+.countdown-section { text-align:center; padding:105px 20px 110px; }
+.countdown-section h2 { margin-top:15px; }
+.countdown { display:flex; justify-content:center; gap:clamp(18px,5vw,55px); margin:42px 0 35px; }
+.countdown div { display:flex; flex-direction:column; gap:7px; min-width:55px; }
+.countdown strong { font:700 clamp(32px,6vw,48px) "Playfair Display",serif; color:var(--gold); font-variant-numeric:tabular-nums; }
+.countdown span { color:#9894b0;font-size:9px;letter-spacing:2px; }
+.primary-button { background:var(--gold); border:0; border-radius:30px; padding:14px 23px; color:#211b2b; font:700 12px "DM Sans"; cursor:pointer; transition:.2s; }
+.primary-button:hover { transform:translateY(-2px);box-shadow:0 8px 25px #f5c66a33; }
+.primary-button span { margin-left:15px; }
+.tiny-note { color:#9f9bb4;font-size:11px;margin-top:17px; }
+footer { text-align:center; padding:32px 20px 38px; border-top:1px solid #302d49; }
+.footer-star { color:var(--gold);font-size:21px; }
+footer p { font:16px "Playfair Display",serif; margin:10px 0 17px; }
+footer span { color:#77738f;font-size:8px;letter-spacing:2px; }
+@media(max-width:700px) {
+ .topbar {height:68px;padding:0 18px}.brand {font-size:10px;letter-spacing:1.2px}.sound-button {padding:8px 12px}
+ .hero {min-height:600px;padding-top:95px} h1 {letter-spacing:-2px}.year-shadow {letter-spacing:-9px}.year-badge {right:-48px;bottom:-30px;font-size:12px;padding:7px 9px}
+ .hero-copy {font-size:13px}.scroll-link {margin-top:55px}
+ .wish-section {padding:75px 19px}.wish-grid {grid-template-columns:1fr;max-width:420px;margin-top:35px;gap:12px}.wish-card {min-height:0;padding:24px}
+ .personal-note {padding:25px 5px;gap:15px;margin-top:45px}.note-text {font-size:14px}
+ .countdown-section {padding:80px 15px}.countdown {gap:15px}.countdown div {min-width:48px}.countdown span {font-size:8px;letter-spacing:1px}
+}
